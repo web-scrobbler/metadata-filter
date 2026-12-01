@@ -29,7 +29,7 @@
     "@types/mocha": "10.0.7",
     "@types/node": "18.15.11",
     "@web-scrobbler/eslint-config": "4.0.0",
-    "chai": "4.3.10",
+    "chai": "6.3.0",
     "chai-spies": "1.1.0",
     "eslint": "9.39.2",
     "eslint-plugin-jsdoc": "62.9.0",
