@@ -37,6 +37,18 @@ export function albumArtistFromArtist(text: string): string {
 }
 
 /**
+ * Get a character for the code point of a numeric HTML entity.
+ *
+ * @param entity Source HTML entity
+ * @param codePoint Code point the entity refers to
+ *
+ * @return Character, or the source entity if there is no such code point
+ */
+function decodeCodePoint(entity: string, codePoint: number): string {
+	return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : entity;
+}
+
+/**
  * Decode HTML entities in given text string.
  *
  * @param text String with HTML entities
@@ -51,13 +63,12 @@ export function decodeHtmlEntities(text: string): string {
 		filteredText = filteredText.replace(source, target);
 	}
 
-	filteredText = filteredText.replace(/&#x([a-fA-f0-9]+);/g, (_, hex) => {
-		const dec = parseInt(hex, 16);
-		return String.fromCharCode(dec);
-	});
-	filteredText = filteredText.replace(/&#(\d+);/g, (_, dec) => {
-		return String.fromCharCode(dec);
-	});
+	filteredText = filteredText.replace(/&#x([a-fA-F0-9]+);/g, (entity, hex) =>
+		decodeCodePoint(entity, parseInt(hex, 16)),
+	);
+	filteredText = filteredText.replace(/&#(\d+);/g, (entity, dec) =>
+		decodeCodePoint(entity, parseInt(dec, 10)),
+	);
 
 	return filteredText;
 }
