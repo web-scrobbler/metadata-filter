@@ -28,5 +28,20 @@
     "description": "should not decode invalid HTML entity",
     "funcParameter": "Artist 1 &#xzz; Artist 2",
     "expectedValue": "Artist 1 &#xzz; Artist 2"
+  },
+  {
+    "description": "should decode emoji entity",
+    "funcParameter": "Good 4 U &#128512; &#x1F600;",
+    "expectedValue": "Good 4 U 😀 😀"
+  },
+  {
+    "description": "should not decode entity with letters that are not hex digits",
+    "funcParameter": "Artist 1 &#xZZ; Artist 2",
+    "expectedValue": "Artist 1 &#xZZ; Artist 2"
+  },
+  {
+    "description": "should not decode entity with no such code point",
+    "funcParameter": "Artist 1 &#1114112; Artist 2",
+    "expectedValue": "Artist 1 &#1114112; Artist 2"
   }
 ]
