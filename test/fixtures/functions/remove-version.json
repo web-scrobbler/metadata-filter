@@ -25,6 +25,16 @@
     "expectedValue": "Track Title"
   },
   {
+    "description": "should remove '(Main Version)' string",
+    "funcParameter": "Track Title (Main Version)",
+    "expectedValue": "Track Title"
+  },
+  {
+    "description": "should remove '[Main Version]' string",
+    "funcParameter": "Track Title [Main Version]",
+    "expectedValue": "Track Title"
+  },
+  {
     "description": "should remove '(Rerecorded)' string",
     "funcParameter": "Track Title (Rerecorded)",
     "expectedValue": "Track Title"

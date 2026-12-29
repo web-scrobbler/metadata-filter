@@ -132,6 +132,8 @@ export const VERSION_FILTER_RULES: FilterRule[] = [
 	{ source: /\s[([]Album Version[)\]]$/i, target: '' },
 	// Lithium (LP Version)
 	{ source: /\s[([]LP Version[)\]]$/i, target: '' },
+	// What's Left Of Me (Main Version)
+	{ source: /\s[([]Main Version[)\]]$/i, target: '' },
 	// I Melt With You (Rerecorded)
 	// When I Need You [Re-Recorded]
 	{ source: /\s[([]Re-?recorded[)\]]$/i, target: '' },
