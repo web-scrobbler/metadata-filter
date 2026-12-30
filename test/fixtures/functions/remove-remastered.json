@@ -100,6 +100,16 @@
     "expectedValue": "Track Title"
   },
   {
+    "description": "should remove only '(Remastered)' string",
+    "funcParameter": "Track Title (Parenthetical Title) (Remastered)",
+    "expectedValue": "Track Title (Parenthetical Title)"
+  },
+  {
+    "description": "should remove only '[Remastered]' string",
+    "funcParameter": "Track Title (Parenthetical Title) [Remastered]",
+    "expectedValue": "Track Title (Parenthetical Title)"
+  },
+  {
     "description": "should remove '(Remastered Deluxe Box Set)' string",
     "funcParameter": "Track Title (Remastered Deluxe Box Set)",
     "expectedValue": "Track Title"
