@@ -73,8 +73,9 @@ export const REMASTERED_FILTER_RULES: FilterRule[] = [
 	// Let It Be (Remastered 2009)
 	// How The West Was Won [Remastered]
 	// Ride the Lightning (Deluxe Remaster)
+	// A Last Request (I Want Your Sex) (Remastered)
 	// ...And Justice For All (Remastered Deluxe Box Set)
-	{ source: /\s[([].*Re-?master(ed)?.*[)\]]$/i, target: '' },
+	{ source: /\s[([][^()]*Re-?master(ed)?.*[)\]]$/i, target: '' },
 	// Outside The Wall - 2011 - Remaster
 	// China Grove - 2006 Remaster
 	// Easy Living - 2003 Remastered
